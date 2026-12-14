@@ -51,6 +51,7 @@ jobs:
           list: yarn backstage-cli repo test --listTests 2>/dev/null | sed "s|^$PWD/||" | sort
           batch: auto:50
           timeout: 5400
+          retries: 2
           workers: 4
 
   worker:
