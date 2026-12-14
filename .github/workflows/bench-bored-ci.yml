@@ -50,6 +50,8 @@ jobs:
         with:
           list: yarn backstage-cli repo test --listTests 2>/dev/null | sed "s|^$PWD/||" | sort
           batch: auto:50
+          timeout: 5400
+          workers: 4
 
   worker:
     needs: install
@@ -60,6 +62,9 @@ jobs:
       matrix:
         entry:
           - { worker: 1 }
+          - { worker: 2 }
+          - { worker: 3 }
+          - { worker: 4 }
     services:
       postgres18:
         image: postgres:18@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
