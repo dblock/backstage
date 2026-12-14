@@ -126,6 +126,7 @@ jobs:
           save-cache: 'true'
       - uses: dblock/bored-ci/worker@v0
         with:
+          wait: 1800
           run: yarn backstage-cli repo test --maxWorkers=3 --workerIdleMemoryLimit=1300M --runTestsByPath "$@"
         env:
           BACKSTAGE_TEST_DISABLE_DOCKER: 1
